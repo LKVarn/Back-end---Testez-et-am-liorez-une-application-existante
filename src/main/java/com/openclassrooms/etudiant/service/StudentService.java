@@ -33,23 +33,16 @@ public class StudentService {
 		return studentRepository.findAll();
 	}
 
-	public void updateFirstName(Long id, String firstName) {
+	public Student getStudentById(Long id) {
+		return studentRepository.findById(id)
+				.orElseThrow(() -> new IllegalArgumentException("Student not found with id: " + id));
+	}
+
+	public void updateStudent(Long id, String firstName, String lastName, String section) {
 		Student student = studentRepository.findById(id)
 				.orElseThrow(() -> new IllegalArgumentException("Student not found with id: " + id));
 		student.setFirstName(firstName);
-		studentRepository.save(student);
-	}
-
-	public void updateLastName(Long id, String lastName) {
-		Student student = studentRepository.findById(id)
-				.orElseThrow(() -> new IllegalArgumentException("Student not found with id: " + id));
 		student.setLastName(lastName);
-		studentRepository.save(student);
-	}
-
-		public void updateSection(Long id, String section) {
-		Student student = studentRepository.findById(id)
-				.orElseThrow(() -> new IllegalArgumentException("Student not found with id: " + id));
 		student.setSection(section);
 		studentRepository.save(student);
 	}
