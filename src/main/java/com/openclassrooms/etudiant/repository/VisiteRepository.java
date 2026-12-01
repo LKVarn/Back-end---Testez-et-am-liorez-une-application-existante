@@ -1,5 +1,6 @@
 package com.openclassrooms.etudiant.repository;
 
+import com.openclassrooms.etudiant.entities.Student;
 import com.openclassrooms.etudiant.entities.Visite;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -9,4 +10,5 @@ import java.util.Optional;
 
 @Repository
 public interface VisiteRepository extends JpaRepository<Visite, Long> {
+    void deleteByStudent(Student student);
 }
